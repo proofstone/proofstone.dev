@@ -22,7 +22,9 @@ no cookies, no personal data — anonymous page counts via [Umami](https://umami
   **areas** (`/become/<area>/`) → **directions** (`/become/<area>/<direction>/`) →
   **professions**. A profession with a live roadmap links to its page. A planned
   one is a card without a link — an *open shelf*: the owner or a contributor brings
-  the map, and the card becomes a link the day the map is live. Every card says, up
+  the map, and the card becomes a link the day the map is live. A profession with
+  an open hub (`src/_data/hubs.js`) is the exception: its card says *in progress*
+  and opens the hub — the profession's own page of cards. Every card says, up
   front, what you need before you start.
 - `/<roadmap-slug>/` — a roadmap rendered from its repository's README, with its map.
 - `/projects/` — build-your-own labs.

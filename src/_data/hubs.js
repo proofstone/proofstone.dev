@@ -18,7 +18,9 @@ import professions from './professions.js';
 const HUBS = [
   {
     profession: 'frontend-developer',
-    preview: true,
+    // Opened 2026-12-14 (owner's call): the Frontend card links here while the
+    // map is still being written; the card says "in progress", not "live".
+    preview: false,
     lead: 'Everything you need to become a frontend developer in 2026–27, side by side with AI: the path, the courses, the projects and the tools. Start with the roadmap.',
     groups: [
       {

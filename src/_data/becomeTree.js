@@ -9,6 +9,7 @@
 // without a shelf would silently vanish from the site otherwise.
 import areas from './areas.js';
 import professions from './professions.js';
+import hubs from './hubs.js';
 import { loadRoadmaps } from '../../roadmaps.config.mjs';
 
 // Directions keep the order they are declared in (areas.js is the editorial
@@ -30,7 +31,9 @@ export default function () {
   // since 2026-10-06); building the flat list in that order and filtering keeps it.
   const cards = [
     ...roadmaps.filter((r) => r.status === 'live').map((r) => ({ status: 'live', r, area: r.area, direction: r.direction || null })),
-    ...professions.map((p) => ({ status: p.status, p, area: p.area, direction: p.direction || null })),
+    // A planned profession with an open hub (src/_data/hubs.js) has a page behind
+    // it — the hub — so its card links there; a hub still in preview does not count.
+    ...professions.map((p) => ({ status: p.status, p, area: p.area, direction: p.direction || null, hub: (hubs.find((h) => h.slug === p.slug && !h.preview) || {}).path || null })),
     ...roadmaps.filter((r) => r.status === 'review').map((r) => ({ status: 'review', r, area: r.area, direction: r.direction || null }))
   ];
 

@@ -474,6 +474,9 @@ a.mcard:hover .mcard__title { color: var(--accent-2); }
 .chip--live { color: var(--accent); border-color: var(--accent); }
 .chip--review { color: var(--review); border-color: var(--review); border-style: dashed; }
 .chip--planned { color: var(--muted); border-color: var(--border); }
+/* There is a page (the profession's hub), but its map is not done: the quiet
+   colour of planned, said in words, so no colour claims what is not earned. */
+.chip--progress { color: var(--text); border-color: var(--border); }
 .chip--idea { color: var(--muted); border-color: var(--border); border-style: dashed; }
 /* A shelf with nothing on it yet (the /become/ tree). Same dashed "not yet" as
    IDEA; its own class because the become guard keys on it. */

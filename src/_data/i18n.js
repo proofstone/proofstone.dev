@@ -61,6 +61,8 @@ export default {
       intro: 'Pick an area, then a direction inside it, then a profession. Each profession is a map you walk node by node, and every milestone states, in advance, the artifact that closes it. Every card says, up front, what you need before you start.',
       privateNote: 'Private until published.',
       live: 'live', review: 'in review', planned: 'planned',
+      // A planned profession whose hub is open: there is a page, the map is not done.
+      inProgress: 'in progress',
       milestonesWord: () => 'milestones',
       flagshipWord: () => 'flagship',
       // Every count is a becomeTree tally: { maps, live, planned, review }.

@@ -1,8 +1,10 @@
 {#- One profession card of the /become/ tree — the same object the section
     page showed before the areas wave (2026-10-23), now on the direction floor
     (or directly on an area that has no directions yet). Expects `c` in the
-    context: { status, no, r | p }. A LIVE card is a link to the roadmap page;
-    planned and in-review cards are not links, because there is nothing to open.
+    context: { status, no, r | p, hub? }. A LIVE card is a link to the roadmap
+    page; a planned card with an open hub (src/_data/hubs.js) links to the hub
+    and says "in progress"; other planned and in-review cards are not links,
+    because there is nothing to open.
     The entry condition comes only from the map's own README (c.r.requires);
     a profession from zero says so; a private README says "not stated yet"
     rather than inventing one. #}
@@ -13,6 +15,7 @@
     <span><span class="mcard__no">{{ c.no }}</span><h2 class="mcard__title">{{ (c.r.title | replace(" Roadmap", "")) if c.r else c.p.title }}</h2></span>
     {%- if c.status == "live" %}<span class="chip chip--live">{{ B.live }}</span>
     {%- elif c.status == "review" %}<span class="chip chip--review">{{ B.review }}</span>
+    {%- elif c.hub %}<span class="chip chip--progress">{{ B.inProgress }}</span>
     {%- else %}<span class="chip chip--planned">{{ B.planned }}</span>{% endif %}
   </div>
   {%- if c.r %}
@@ -39,6 +42,8 @@
 {%- endset %}
 {%- if c.status == "live" %}
 <a class="mcard" href="/{{ c.r.slug }}/">{{ inner | safe }}</a>
+{%- elif c.hub %}
+<a class="mcard" href="{{ c.hub }}">{{ inner | safe }}</a>
 {%- else %}
 <div class="mcard">{{ inner | safe }}</div>
 {%- endif %}
