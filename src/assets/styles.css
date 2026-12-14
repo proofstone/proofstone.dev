@@ -416,6 +416,10 @@ a.card:hover { border-color: var(--control-border); text-decoration: none; }
 /* The entry cards of a section page: the same object as the home cards, with a
    number, a repo path where the artifact lives, and the tally on the floor. */
 .mcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 2.1rem 0 0; }
+/* A profession hub groups its cards; the group label is a quiet mono line, the
+   same voice as the counts above it, so ten cards read as three short lists. */
+.hub-group { font-family: var(--mono); font-weight: 400; font-size: 0.82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 2.6rem 0 0; }
+.hub-group + .mcards { margin-top: .9rem; }
 .mcard {
   border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
   padding: 1.4rem 1.35rem; display: flex; flex-direction: column; gap: .55rem;

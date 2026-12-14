@@ -22,7 +22,9 @@
   {#- No hreflang: the site ships one locale (English) since the become wave,
       and an alternate pointing only at itself says nothing. It comes back with
       the second language. #}
-  {% if site.noindex or isErrorPage %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {#- A hub in preview (src/_data/hubs.js) is built for the owner to look at, not
+      for search: noindex whatever the launch flag says. hub-guard holds it. #}
+  {% if site.noindex or isErrorPage or hub.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
 
   {%- set ogSlug = roadmap.slug if roadmap else "default" %}
   {%- set ogImage = site.url + "/assets/og/" + ogSlug + ".png" %}
@@ -52,6 +54,7 @@
   {%- set sdCrumbs = [] %}
   {%- if area %}{% set sdCrumbs = [{ "name": T.becomePage.h1, "url": T.paths.become }] %}{% endif %}
   {%- if dir %}{% set sdCrumbs = [{ "name": T.becomePage.h1, "url": T.paths.become }, { "name": dir.areaTitle, "url": T.paths.become + dir.area + "/" }] %}{% endif %}
+  {%- if hub %}{% set sdCrumbs = [{ "name": T.becomePage.h1, "url": T.paths.become }, { "name": hub.areaTitle, "url": T.paths.become + hub.area + "/" }, { "name": hub.dirTitle, "url": T.paths.become + hub.area + "/" + hub.direction + "/" }] %}{% endif %}
   {%- set sd = { pageType: pageType, roadmap: roadmap, site: site, pageUrl: page.url, lang: lang or "en", title: pageTitle, description: pageDescription, homePath: T.paths.home, crumbs: sdCrumbs } | structuredData %}
   {%- if sd %}
   <script type="application/ld+json">{{ sd | jsonLd | safe }}</script>

@@ -1,0 +1,15 @@
+---
+layout: base.njk
+pagination:
+  data: hubs
+  size: 1
+  alias: hub
+permalink: "{{ hub.path }}"
+pageType: section
+lang: en
+eleventyComputed:
+  # `safe`: see become-area.njk — the layout escapes the string once more.
+  title: "{{ hub.title | safe }} — {{ hub.dirTitle | safe }} — proofstone"
+  description: "{{ hub.desc | safe }}"
+---
+{% include "become-hub-content.njk" %}

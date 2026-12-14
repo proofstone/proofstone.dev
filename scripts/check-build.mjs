@@ -21,7 +21,9 @@ import { inspectFlagships } from './star-guard.mjs';
 import { inspectPalette, inspectFonts, OG_MIRRORED } from './palette-guard.mjs';
 import { inspectMapType, readingColumnPx, EXEMPT } from './map-type-guard.mjs';
 import { inspectBecomeCards, inspectBecomeReach } from './become-guard.mjs';
+import { inspectHub } from './hub-guard.mjs';
 import { inspectDoubleEscape } from './escape-guard.mjs';
+import hubs from '../src/_data/hubs.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(root, '_site');
@@ -320,6 +322,23 @@ console.log('\nBECOME TREE — a card is a link only when a page is behind it, a
   else pass('become tree', `${Object.keys(tree).length - 1} floor page(s) below /become/, every one reachable and non-empty`);
 }
 
+// ── 4′′. Profession hubs: a preview stays a preview ──────────────────────────
+// The fourth floor (2026-12-14): a profession's hub page. While in preview it is
+// built for the owner to look at, and nothing may link to it, it carries noindex,
+// the sitemap leaves it out; once open, its direction page must link to it. The
+// rule lives in scripts/hub-guard.mjs so check-guards can prove it fires.
+console.log('\nHUBS — a preview is unlisted and unlinked; an open hub is reachable');
+{
+  const all = {};
+  for (const file of pages) all[relative(site, file).replace(/\\/g, '/')] = readFileSync(file, 'utf8');
+  const xml = existsSync(join(site, 'sitemap.xml')) ? readFileSync(join(site, 'sitemap.xml'), 'utf8') : '';
+  for (const hub of hubs) {
+    const { problems } = inspectHub(hub, all, xml);
+    if (problems.length) fail(`${hub.path}: ${problems[0]}`, problems.slice(1).join('; ') || 'see title');
+    else pass(hub.path, hub.preview ? 'preview: noindex, unlinked, not in the sitemap' : 'open: linked from its direction page');
+  }
+}
+
 // ── 4″. Text is escaped exactly once ─────────────────────────────────────────
 // A computed front-matter string (the area and direction page titles) is
 // rendered with autoescape on and then escaped again by the layout; "&" came
@@ -378,8 +397,8 @@ for (const file of pages) {
   // a section page is a collection with a breadcrumb; a roadmap page is a
   // learning resource with a breadcrumb.
   const isHome = rel === 'index.html';
-  // Section pages: /become/ and its area and direction floors, and /projects/.
-  const isSection = /^(become|projects)\/index\.html$/.test(rel) || /^become\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?index\.html$/.test(rel);
+  // Section pages: /become/ and its area, direction and hub floors, and /projects/.
+  const isSection = /^(become|projects)\/index\.html$/.test(rel) || /^become\/[a-z0-9-]+\/(?:[a-z0-9-]+\/){0,2}index\.html$/.test(rel);
   const wanted = isHome ? ['Organization', 'WebSite']
     : isSection ? ['BreadcrumbList', 'CollectionPage']
     : ['BreadcrumbList', 'LearningResource'];

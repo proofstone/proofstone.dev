@@ -174,6 +174,7 @@ roadmaps.config.mjs       # roadmap registry (single source of truth for the sit
 src/_data/areas.js        # the shelves of /become/: areas and their directions, in display order
 src/_data/professions.js  # professions without a map yet — the open shelves
 src/_data/becomeTree.js   # builds the /become/ tree from the three sources; a card without a shelf fails the build
+src/_data/hubs.js         # profession hubs, the fourth floor: the cards around one profession; `preview` = built but unlisted
 eleventy.config.mjs       # markdown render: GitHub-compatible anchors, link rewrite,
                           #   milestone/criterion tagging, §-section outline; structured data
 scripts/fetch-content.mjs # fetch-at-build: README + assets per live roadmap → .content/
@@ -183,6 +184,7 @@ scripts/a11y-guard.mjs    # accessibility and layout-stability rules over every 
 scripts/palette-guard.mjs # one source of colour, and the files that must mirror it
 scripts/map-type-guard.mjs # the type floor inside the SVG maps
 scripts/become-guard.mjs  # the /become/ tree: a card is a link only when a page is behind it
+scripts/hub-guard.mjs     # profession hubs: a preview is noindex, unlinked and out of the sitemap; an open hub is linked
 scripts/escape-guard.mjs  # text is escaped exactly once
 scripts/check-build.mjs   # post-build assertions over _site (runs inside `npm run build`)
 scripts/check-guards.mjs  # proves every guard still rejects what it must

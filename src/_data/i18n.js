@@ -70,6 +70,10 @@ export default {
         (directions ? `<b>${directions}</b> directions · ` : '') + `<b>${t.maps}</b> ${t.maps === 1 ? 'map' : 'maps'}` + tallyTail(t),
       directionCountsHtml: (t) =>
         `<b>${t.maps}</b> ${t.maps === 1 ? 'profession' : 'professions'}` + tallyTail(t),
+      // A profession hub counts its sections, not professions (hubs.js tally).
+      hubCountsHtml: (t) =>
+        `<b>${t.cards}</b> sections` + (t.live ? ` · <b>${t.live}</b> open` : '') + (t.planned ? ` · <b>${t.planned}</b> planned` : ''),
+      insideWord: 'inside:',
       // The floor line of an area or direction card.
       tallyHtml: (t, directions) =>
         (directions ? `<b>${directions}</b> directions · ` : '') + `<b>${t.maps}</b> ${t.maps === 1 ? 'map' : 'maps'}` + tallyTail(t),

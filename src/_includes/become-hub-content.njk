@@ -1,0 +1,44 @@
+{#- A profession hub, fourth floor of the /become/ tree (2026-12-14): the cards
+    around one profession, in groups — the path, the tools, the job. The same
+    card as every floor above: a link only when there is a page behind it.
+    Expects `hub` (an entry of src/_data/hubs.js) in the context. #}
+{%- set T = i18n[lang or "en"] %}
+{%- set B = T.becomePage %}
+<div class="home">
+
+<div class="page-head">
+  <p class="crumb"><a href="{{ T.paths.home }}">proofstone</a> / <a href="{{ T.paths.become }}">{{ B.crumb }}</a> / <a href="{{ T.paths.become }}{{ hub.area }}/">{{ hub.areaTitle | lower }}</a> / <a href="{{ T.paths.become }}{{ hub.area }}/{{ hub.direction }}/">{{ hub.dirTitle | lower }}</a> / {{ hub.title | lower }}</p>
+  <h1>{{ hub.title }}</h1>
+  <p class="page-head__intro">{{ hub.intro }}</p>
+  <p class="page-head__counts">{{ B.hubCountsHtml(hub.tally) | safe }}</p>
+</div>
+
+{%- for g in hub.groups %}
+<h2 class="hub-group">{{ g.label }}</h2>
+<div class="mcards">
+  {%- for c in g.cards %}
+  {%- set inner %}
+  <div class="mcard__top">
+    <span><span class="mcard__no">{{ c.no }}</span><h3 class="mcard__title">{{ c.title }}</h3></span>
+    {%- if c.status == "live" %}<span class="chip chip--live">{{ B.live }}</span>{% else %}<span class="chip chip--planned">{{ B.planned }}</span>{% endif %}
+  </div>
+  <p class="mcard__desc">{{ c.desc }}</p>
+  {%- if c.path %}
+  <p class="mcard__path">{{ c.path | join(" → ") }}</p>
+  {%- elif c.inside %}
+  <p class="mcard__path"><span class="mcard__req-k">{{ B.insideWord }}</span> {{ c.inside | join(" · ") }}</p>
+  {%- endif %}
+  {%- if c.entry %}
+  <p class="mcard__req"><span class="mcard__req-k">{{ B.requiresWord }}</span> {{ c.requires or B.fromZero }}</p>
+  {%- endif %}
+  {%- endset %}
+  {%- if c.status == "live" %}
+  <a class="mcard" href="{{ c.href }}">{{ inner | safe }}</a>
+  {%- else %}
+  <div class="mcard">{{ inner | safe }}</div>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- endfor %}
+
+</div>

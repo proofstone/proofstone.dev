@@ -17,6 +17,7 @@ import { inspectFlagships } from './star-guard.mjs';
 import { inspectPalette, inspectFonts } from './palette-guard.mjs';
 import { inspectMapType, readingColumnPx, EXEMPT } from './map-type-guard.mjs';
 import { inspectBecomeCards, inspectBecomeReach } from './become-guard.mjs';
+import { inspectHub } from './hub-guard.mjs';
 import { inspectDoubleEscape } from './escape-guard.mjs';
 import { roadmaps } from '../roadmaps.config.mjs';
 
@@ -560,6 +561,28 @@ console.log('\nBECOME TREE — a card that lies about what is behind it must be 
   const emptyDir = inspectBecomeReach({ ...pages, 'become/x/web/index.html': '<p>nothing here</p>' });
   if (!emptyDir.problems.some((p) => p.includes('holds no profession card'))) bad('a direction page with no card', emptyDir.problems.join('; ') || 'accepted');
   else ok('a direction page with no card', emptyDir.problems[0]);
+}
+
+console.log('\nHUBS — a preview that leaks, or an open hub nobody links to, must be refused');
+{
+  const path = '/become/x/web/frontend/';
+  const noindex = '<meta name="robots" content="noindex, nofollow">';
+  const card = '<div class="mcard"><div class="mcard__top"><span class="chip chip--planned">planned</span></div></div>';
+  const pages = { 'become/x/web/frontend/index.html': noindex + card, 'become/x/web/index.html': '<div class="mcard">frontend</div>' };
+  const sitemap = '<urlset><url><loc>https://example.test/</loc></url></urlset>';
+  const check = (name, r, fragment) => (r.problems.some((p) => p.includes(fragment)) ? ok(name, r.problems[0]) : bad(name, r.problems.join('; ') || 'accepted'));
+  const healthy = inspectHub({ path, preview: true }, pages, sitemap);
+  if (healthy.problems.length) bad('a healthy preview', `false positive: ${healthy.problems.join('; ')}`);
+  else ok('a healthy preview');
+  check('a preview without noindex', inspectHub({ path, preview: true }, { ...pages, 'become/x/web/frontend/index.html': card }, sitemap), 'carries no noindex');
+  check('a preview its direction page links to', inspectHub({ path, preview: true }, { ...pages, 'become/x/web/index.html': `<a class="mcard" href="${path}">frontend</a>` }, sitemap), 'links to it');
+  check('a preview the sitemap lists', inspectHub({ path, preview: true }, pages, sitemap.replace('</urlset>', `<url><loc>https://example.test${path}</loc></url></urlset>`)), 'sitemap lists it');
+  check('an open hub nobody links to', inspectHub({ path, preview: false }, pages, sitemap), 'does not link to it');
+  const opened = inspectHub({ path, preview: false }, { ...pages, 'become/x/web/index.html': `<a class="mcard" href="${path}">frontend</a>` }, sitemap);
+  if (opened.problems.length) bad('an open hub its direction page links to', `false positive: ${opened.problems.join('; ')}`);
+  else ok('an open hub its direction page links to');
+  check('a hub card that links to nothing', inspectHub({ path, preview: true }, { ...pages, 'become/x/web/frontend/index.html': noindex + '<div class="mcard" href="/x/">x</div>' }, sitemap), 'static card carries an href');
+  check('a hub that was never built', inspectHub({ path: '/become/x/web/backend/', preview: true }, pages, sitemap), 'was not built');
 }
 
 console.log('\nESCAPING — a page escaped twice must be refused');
