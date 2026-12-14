@@ -12,7 +12,7 @@ contribute to the *content* by opening a pull request on a roadmap's own repo; t
 site rebuilds itself.
 
 Static site: [Eleventy](https://www.11ty.dev/) → GitHub Pages. No backend, no CMS,
-no tracking, no cookies.
+no cookies, no personal data — anonymous page counts via [Umami](https://umami.is).
 
 ## What is on the site
 
