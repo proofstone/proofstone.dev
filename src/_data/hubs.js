@@ -1,5 +1,5 @@
 // Profession hubs: the fourth floor of /become/ (owner's decision 2026-12-14).
-// A profession with a hub opens a page of its own: ten cards in three groups —
+// A profession with a hub opens a page of its own: cards in three groups —
 // the path, the courses, the projects and the tools around one profession. It
 // is the same card as every floor above, under the same rule: a card is a link
 // only when there is a page behind it, so a card without content is planned.
@@ -43,8 +43,11 @@ const HUBS = [
         ]
       },
       {
-        label: 'get the job',
+        // 'Programs & events' added 2026-12-15 (owner's call): mentorships and
+        // hackathons were the two kinds of help the hub did not name.
+        label: 'grow and get hired',
         cards: [
+          { title: 'Programs & events', desc: 'Grow past the courses: mentorship programs, hackathons, internships and conferences. Every entry says when the next round opens.', inside: ['mentorship programs', 'hackathons', 'internships', 'conferences'] },
           { title: 'First job', desc: 'From a portfolio to the first offer: what juniors are asked, and how to show what you can do.', inside: ['portfolio', 'GitHub profile', 'CV', 'interview questions'] }
         ]
       }
